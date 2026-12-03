@@ -92,12 +92,12 @@ The pipeline is **store-agnostic**: `DocumentPipeline` receives a document store
 cd document-intelligence-pipeline
 cp .env.example .env
 
-# Create a venv and install (shared-core extras provide the heavy parsers/embeddings)
+## Create a venv and install (shared-core extras provide the heavy parsers/embeddings)
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e '../shared-core[dev,docparse,embeddings]'
 pip install -e '.[dev]'
 
-# Optional: real persistence (PostgreSQL pgvector + Redis)
+## Optional: real persistence (PostgreSQL pgvector + Redis)
 docker compose up -d
 make upgrade            # apply the Alembic migration
 
@@ -148,17 +148,17 @@ Coverage spans every core module and the end-to-end flow, with **no network and 
 ### Examples
 
 ```bash
-# Ingest text
+## Ingest text
 curl -X POST localhost:8000/ingest/text \
   -H 'content-type: application/json' \
   -d '{"filename":"note.md","text":"# Title\n\nQuantum computing uses qubits."}'
 
-# Search
+## Search
 curl -X POST localhost:8000/search \
   -H 'content-type: application/json' \
   -d '{"query":"qubits superposition","top_k":3}'
 
-# Export RAG-ready JSONL
+## Export RAG-ready JSONL
 curl localhost:8000/export/<document_id>
 ```
 
