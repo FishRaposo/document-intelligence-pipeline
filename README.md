@@ -194,3 +194,6 @@ See [`docs/`](docs/) for architecture, design decisions, failure modes, security
 ## License
 
 MIT — see [LICENSE](LICENSE).
+---
+
+Built by [Vinícius Raposo](https://fishraposo.github.io) — more work, and contact for fixed-price engagements.
